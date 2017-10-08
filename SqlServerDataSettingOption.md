@@ -5,7 +5,7 @@ None.
 ## Properties
 Name | Description
 ---- | -----------
-string Name | Gets or sets the connection string name.
-string AlternativeName | Gets or sets the alternative connection string name.
+string Name | Gets or sets the connection string name. Default is "SqlServerConnectionString".
+string AlternativeName | Gets or sets the alternative connection string name. Default is "SqlServerExpressConnectionString".
 ## Methods
 None.
