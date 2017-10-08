@@ -9,5 +9,9 @@ Name | Description
 Date | Description
 ---- | -----------
 10/7/2017 | Released v1.0.0.
+## Examples
+* [TestRepositories](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/Sample:-TestRepositories) shows a sample repository that derives from SqlServerDbRepositoryBase and implements the Mendz.Data.Repository CRUDS interfaces.
+* [TestController](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/Sample:-TestMVC-Controllers-TestController) shows how to use TestRepositories in a controller.
+* [TestMVC](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/Sample:-TestMVC) walks through creating an ASP.Net Core MVC application using Mendz.Data and Mendz.Data.SqlServer.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.Data.SqlServer/)
