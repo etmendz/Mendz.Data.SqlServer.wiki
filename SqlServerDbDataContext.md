@@ -20,6 +20,6 @@ CreateContextAsync(CancellationToken) | Creates a context asynchronously with a 
 Name | Description
 ---- | -----------
 CreateContext() | Creates a context instance.
-BeginTransaction((IsolationLevel) | Begins a transaction. Default is IsolationLevel.ReadCommitted.
+BeginTransaction(IsolationLevel) | Begins a transaction. Default is IsolationLevel.ReadCommitted.
 EndTransaction(EndTransactionMode) | Ends a transaction. Default is EndTransactionMode.Commit.
 Dispose() | Disposes the SqlServerDbDataContext instance.
