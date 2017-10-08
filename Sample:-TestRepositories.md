@@ -8,16 +8,19 @@ _**Note: under contruction... the general idea is to use ADO.Net or Dapper**_
 
 ```C#
 using Mendz.Data;
+using Mendz.Data.Common;
 using Mendz.Data.Repository;
 using Mendz.Data.SqlServer;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 using System.Linq;
 using TestModels;
 
 namespace TestRepositories
 {
-    public class TestRepository : SqlServerDbRepositoryBase<TestContext>, 
+    public class TestRepository : DbRepositoryBase<SqlServerDbDataContext>, 
         IDbDataCreatable<Test>, IDbDataReadable<Test>, IDbDataUpdatable<Test>, IDbDataDeletable<Test>,
         IDbDataSearchable<Test>
     {
