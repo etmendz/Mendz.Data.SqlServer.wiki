@@ -110,8 +110,8 @@ namespace TestRepositories
 
         public Test Update(Test model, dynamic expansion = null, List<ResultInfo> result = null)
         {
-            model.ModifiedBy = "User";
-            model.ModifiedDate = DateTime.Now;
+            string modifiedBy = "User";
+            DateTime modifiedDate = DateTime.Now;
             using (IDbCommand command = DbDataContext.Context.CreateCommand())
             {
                 command.CommandText = "UPDATE Test 
@@ -141,12 +141,12 @@ namespace TestRepositories
                 parameter = command.CreateParameter();
                 parameter.ParameterName = "@modifiedBy";
                 parameter.DbType = DbType.String;
-                parameter.Value = model.ModifiedBy;
+                parameter.Value = modifiedBy;
                 command.Parameters.Add(parameter);
                 parameter = command.CreateParameter();
                 parameter.ParameterName = "@modifiedDate";
                 parameter.DbType = DbType.DateTime;
-                parameter.Value = model.ModifiedDate;
+                parameter.Value = modifiedDate;
                 command.Parameters.Add(parameter);
                 parameter = command.CreateParameter();
                 parameter.ParameterName = "@testID";
@@ -154,6 +154,8 @@ namespace TestRepositories
                 parameter.Value = model.TestID;
                 command.Parameters.Add(parameter);
                 command.ExecuteNonQuery();
+                model.ModifiedBy = modifiedBy;
+                model.ModifiedDate = modifiedDate;
             }
             return model;
         }
