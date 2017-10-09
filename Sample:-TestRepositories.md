@@ -4,8 +4,15 @@
 4. Add a reference to [TestModels](https://github.com/etmendz/Mendz/wiki/Sample:-TestModels).
 5. Add a class file named TestRepository.cs, and enter the following:
 
-_**Note: under contruction... the general idea is to use ADO.Net or Dapper**_
-
+## Using Dapper and stored procedures
+(Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/))
+Coming soon...
+## Using Dapper and in-line SQL
+(Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/))
+Coming soon...
+## Using ADO.Net and stored procedures
+Coming soon...
+## Using ADO.Net and in-line SQL
 ```C#
 using Mendz.Data;
 using Mendz.Data.Common;
