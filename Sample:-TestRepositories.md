@@ -37,31 +37,168 @@ namespace TestRepositories
 
         public Test Create(Test model, dynamic expansion = null, List<ResultInfo> result = null)
         {
-            //model = DbDataContext...;
+            string createdBy = "User";
+            DateTime createdDate = DateTime.Now;
+            using (IDbCommand command = DbDataContext.Context.CreateCommand())
+            {
+                command.CommandText = "INSERT INTO Test (Code, Name, Description, CreatedBy, CreatedDate)
+                    VALUES (@code, @name, @description, @createdBy, @createdDate);
+                    SELECT SCOPE_IDENTITY();"
+                command.CommandType = CommandType.Text;
+                IDbDataParameter parameter;
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@code";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.Code;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@name";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.Name;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@description";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.Description;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@createdBy";
+                parameter.DbType = DbType.String;
+                parameter.Value = createdBy;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@createdDate";
+                parameter.DbType = DbType.DateTime;
+                parameter.Value = createdDate;
+                model.TestID = (int)command.ExecuteScalar();
+                model.CreatedBy = createdBy;
+                model.CreatedDate = createdDate;
+            }
             return model;
         }
 
         public Test Read(Test model, dynamic expansion = null, List<ResultInfo> result = null)
         {
-            return DbDataContext...;
+            using (IDbCommand command = DbDataContext.Context.CreateCommand())
+            {
+                command.CommandText = "SELECT * FROM Test WHERE TestID = @testID";
+                command.CommandType = CommandType.Text;
+                IDbDataParameter parameter = command.CreateParameter();
+                parameter.ParameterName = "@testID";
+                parameter.DbType = DbType.Int32;
+                parameter.Value = model.TestID;
+                command.Parameters.Add(parameter);
+                using (IDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new Test()
+                        {
+                            TestId = (int)reader["TestID"],
+                            Code = (string)reader["Code"],
+                            Name = (string)reader["Name"],
+                            Description = (string)reader["Description],
+                            CreatedBy = (string)reader["CreatedBy"],
+                            CreatedDate = (DateTime)reader["CreatedDate"],
+                            ModifiedBy = (string)reader["ModifiedBy"],
+                            ModifiedDate = (DateTime?)reader["ModifiedDate"]
+                        };
+                    }
+                }
+            }
         }
 
         public Test Update(Test model, dynamic expansion = null, List<ResultInfo> result = null)
         {
-            //model = DbDataContext...;
+            model.ModifiedBy = "User";
+            model.ModifiedDate = DateTime.Now;
+            using (IDbCommand command = DbDataContext.Context.CreateCommand())
+            {
+                command.CommandText = "UPDATE Test 
+                    SET Code = @code, 
+                        Name = @name, 
+                        Description = @description,
+                        ModifiedBy = @modifiedBy,
+                        ModifiedDate = @modifiedDate
+                    WHERE TestID = @testID";
+                command.CommandType = CommandType.Text;
+                IDbDataParameter parameter;
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@code";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.Code;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@name";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.Name;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@description";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.Description;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@modifiedBy";
+                parameter.DbType = DbType.String;
+                parameter.Value = model.ModifiedBy;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@modifiedDate";
+                parameter.DbType = DbType.DateTime;
+                parameter.Value = model.ModifiedDate;
+                command.Parameters.Add(parameter);
+                parameter = command.CreateParameter();
+                parameter.ParameterName = "@testID";
+                parameter.DbType = DbType.Int32;
+                parameter.Value = model.TestID;
+                command.Parameters.Add(parameter);
+                command.ExecuteNonQuery();
+            }
             return model;
         }
 
         public Test Delete(Test model, dynamic expansion = null, List<ResultInfo> result = null)
         {
-            //model = DbDataContext...;
+            using (IDbCommand command = DbDataContext.Context.CreateCommand())
+            {
+                command.CommandText = "DELETE FROM Test WHERE TestID = @testID";
+                command.CommandType = CommandType.Text;
+                IDbDataParameter parameter = command.CreateParameter();
+                parameter.ParameterName = "@testID";
+                parameter.DbType = DbType.Int32;
+                parameter.Value = model.TestID;
+                command.Parameters.Add(parameter);
+                command.ExecuteNonQuery();
+            }
             return model;
         }
 
         public IEnumerable<Test> Search<F, S>(F filter, S sort, 
             dynamic expansion = null, PagingInfo paging = null, List<ResultInfo> result = null)
         {
-            return DbDataContext...;
+            using (IDbCommand command = DbDataContext.Context.CreateCommand())
+            {
+                command.CommandText = "SELECT * FROM Test";
+                command.CommandType = CommandType.Text;
+                using (IDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        yield return new Test()
+                        {
+                            TestId = (int)reader["TestID"],
+                            Code = (string)reader["Code"],
+                            Name = (string)reader["Name"],
+                            Description = (string)reader["Description],
+                            CreatedBy = (string)reader["CreatedBy"],
+                            CreatedDate = (DateTime)reader["CreatedDate"],
+                            ModifiedBy = (string)reader["ModifiedBy"],
+                            ModifiedDate = (DateTime?)reader["ModifiedDate"]
+                        };
+                    }
+                }
+            }
         }
     }
 }
