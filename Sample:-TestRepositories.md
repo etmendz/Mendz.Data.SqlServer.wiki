@@ -6,7 +6,7 @@
 
 ## Using Dapper and stored procedures
 Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/).  
-Must create the TestDB Test stored procedures. _Coming soon..._
+Must create the [TestDB Test stored procedures](https://github.com/etmendz/Mendz/wiki/Sample:-TestDB-Test-Stored-Procedures).
 ```C#
 using Dapper;
 using Mendz.Data;
@@ -207,7 +207,7 @@ namespace TestRepositories
 }
 ```
 ## Using ADO.Net and stored procedures
-Must create the TestDB Test stored procedures. _Coming soon..._
+Must create the [TestDB Test stored procedures](https://github.com/etmendz/Mendz/wiki/Sample:-TestDB-Test-Stored-Procedures).
 ```C#
 using Mendz.Data;
 using Mendz.Data.Common;
