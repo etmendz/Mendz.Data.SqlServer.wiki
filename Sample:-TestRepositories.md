@@ -9,7 +9,114 @@
 Coming soon...
 ## Using Dapper and in-line SQL
 (Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/))
-Coming soon...
+```C#
+using Dapper;
+using Mendz.Data;
+using Mendz.Data.Common;
+using Mendz.Data.Repository;
+using Mendz.Data.SqlServer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Linq;
+using TestModels;
+
+namespace TestRepositories
+{
+    public class TestRepository : DbRepositoryBase<SqlServerDbDataContext>, 
+        IDbDataCreatable<Test>, IDbDataReadable<Test>, IDbDataUpdatable<Test>, IDbDataDeletable<Test>,
+        IDbDataSearchable<Test>
+    {
+        public TestRepository()
+            : base()
+        {
+        }
+
+        internal TestRepository(TestContext dbDataContext)
+            : base(dbDataContext)
+        {
+            DbDataContext = dbDataContext;
+        }
+
+        public Test Create(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "DECLARE @testID INT;
+                   INSERT INTO Test (
+                        Code, 
+                        Name, 
+                        Description, 
+                        CreatedBy, 
+                        CreatedDate
+                    ) VALUES (
+                        @code, 
+                        @name, 
+                        @description, 
+                        @createdBy, 
+                        @createdDate
+                    );
+                    SET @testID = (SELECT SCOPE_IDENTITY());
+                    SELECT * FROM Test WHERE TestID = @testID;"
+            string createdBy = "User";
+            DateTime createdDate = DateTime.Now;
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@code", model.Code, DbType.String, ParameterDirection.Input);
+            parameters.Add("@name", model.Name, DbType.String, ParameterDirection.Input);
+            parameters.Add("@description", model.Description, DbType.String, ParameterDirection.Input);
+            parameters.Add("@createdBy", createdBy, DbType.String, ParameterDirection.Input);
+            parameters.Add("@createdDate", createdDate, DbType.DateTime, ParameterDirection.Input);
+            return DbDataContext.Query<Test>(query, parameters);
+        }
+
+        public Test Read(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "SELECT * FROM Test WHERE TestID = @testID";
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
+            return DbDataContext.QuerySingleOrDefault<Test>(query, parameters);
+        }
+
+        public Test Update(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "UPDATE Test 
+                    SET Code = @code, 
+                        Name = @name, 
+                        Description = @description,
+                        ModifiedBy = @modifiedBy,
+                        ModifiedDate = @modifiedDate
+                    WHERE TestID = @testID";
+            string modifiedBy = "User";
+            DateTime modifiedDate = DateTime.Now;
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@code", model.Code, DbType.String, ParameterDirection.Input);
+            parameters.Add("@name", model.Name, DbType.String, ParameterDirection.Input);
+            parameters.Add("@description", model.Description, DbType.String, ParameterDirection.Input);
+            parameters.Add("@modifiedBy", modifiedBy, DbType.String, ParameterDirection.Input);
+            parameters.Add("@modifiedDate", modifiedBy, DbType.DateTime, ParameterDirection.Input);
+            parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
+            DbDataContext.Execute(query, parameters);
+            model.ModifiedBy = modifiedBy;
+            model.ModifiedDate = modifiedDate;
+            return model;
+        }
+
+        public Test Delete(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "DELETE FROM Test WHERE TestID = @testID";
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
+            DbDataContext.Execute(query, parameters);
+            return model;
+        }
+
+        public IEnumerable<Test> Search<F, S>(F filter, S sort, 
+            dynamic expansion = null, PagingInfo paging = null, List<ResultInfo> result = null)
+        {
+            return DbDataContext.Query<Test>("SELECT * FROM Test");
+        }
+    }
+}
+```
 ## Using ADO.Net and stored procedures
 Coming soon...
 ## Using ADO.Net and in-line SQL
@@ -48,9 +155,20 @@ namespace TestRepositories
             DateTime createdDate = DateTime.Now;
             using (IDbCommand command = DbDataContext.Context.CreateCommand())
             {
-                command.CommandText = "INSERT INTO Test (Code, Name, Description, CreatedBy, CreatedDate)
-                    VALUES (@code, @name, @description, @createdBy, @createdDate);
-                    SELECT SCOPE_IDENTITY();"
+                command.CommandText = "INSERT INTO Test (
+                        Code, 
+                        Name, 
+                        Description, 
+                        CreatedBy, 
+                        CreatedDate
+                    ) VALUES (
+                        @code, 
+                        @name, 
+                        @description, 
+                        @createdBy, 
+                        @createdDate
+                    );
+                    SELECT CAST(SCOPE_IDENTITY() AS INT);"
                 command.CommandType = CommandType.Text;
                 IDbDataParameter parameter;
                 parameter = command.CreateParameter();
