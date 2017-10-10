@@ -5,10 +5,7 @@
 5. Add a class file named TestRepository.cs, and enter the following:
 
 ## Using Dapper and stored procedures
-(Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/))
-Coming soon...
-## Using Dapper and in-line SQL
-(Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/))
+6. Add a reference to [Dapper](https://www.nuget.org/packages/Dapper/).
 ```C#
 using Dapper;
 using Mendz.Data;
@@ -17,6 +14,96 @@ using Mendz.Data.Repository;
 using Mendz.Data.SqlServer;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using TestModels;
+
+namespace TestRepositories
+{
+    public class TestRepository : DbRepositoryBase<SqlServerDbDataContext>, 
+        IDbDataCreatable<Test>, IDbDataReadable<Test>, IDbDataUpdatable<Test>, IDbDataDeletable<Test>,
+        IDbDataSearchable<Test>
+    {
+        public TestRepository()
+            : base()
+        {
+        }
+
+        internal TestRepository(TestContext dbDataContext)
+            : base(dbDataContext)
+        {
+            DbDataContext = dbDataContext;
+        }
+
+        public Test Create(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "TestCreate"
+            string createdBy = "User";
+            DateTime createdDate = DateTime.Now;
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@code", model.Code, DbType.String, ParameterDirection.Input);
+            parameters.Add("@name", model.Name, DbType.String, ParameterDirection.Input);
+            parameters.Add("@description", model.Description, DbType.String, ParameterDirection.Input);
+            parameters.Add("@createdBy", createdBy, DbType.String, ParameterDirection.Input);
+            parameters.Add("@createdDate", createdDate, DbType.DateTime, ParameterDirection.Input);
+            return DbDataContext.Query<Test>(query, parameters);
+        }
+
+        public Test Read(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "TestRead";
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
+            return DbDataContext.QuerySingleOrDefault<Test>(query, parameters);
+        }
+
+        public Test Update(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "TestUpdate";
+            string modifiedBy = "User";
+            DateTime modifiedDate = DateTime.Now;
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@code", model.Code, DbType.String, ParameterDirection.Input);
+            parameters.Add("@name", model.Name, DbType.String, ParameterDirection.Input);
+            parameters.Add("@description", model.Description, DbType.String, ParameterDirection.Input);
+            parameters.Add("@modifiedBy", modifiedBy, DbType.String, ParameterDirection.Input);
+            parameters.Add("@modifiedDate", modifiedBy, DbType.DateTime, ParameterDirection.Input);
+            parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
+            DbDataContext.Execute(query, parameters);
+            model.ModifiedBy = modifiedBy;
+            model.ModifiedDate = modifiedDate;
+            return model;
+        }
+
+        public Test Delete(Test model, dynamic expansion = null, List<ResultInfo> result = null)
+        {
+            string query = "TestDelete";
+            DynamicParameters parameters = new DynamicParameters();
+            parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
+            DbDataContext.Execute(query, parameters);
+            return model;
+        }
+
+        public IEnumerable<Test> Search<F, S>(F filter, S sort, 
+            dynamic expansion = null, PagingInfo paging = null, List<ResultInfo> result = null)
+        {
+            return DbDataContext.Query<Test>("TestSearch");
+        }
+    }
+}
+```
+7. Create the TestDB Test stored procedures. _Coming soon..._
+## Using Dapper and in-line SQL
+6. Add a reference to [Dapper](https://www.nuget.org/packages/Dapper/).
+```C#
+using Dapper;
+using Mendz.Data;
+using Mendz.Data.Common;
+using Mendz.Data.Repository;
+using Mendz.Data.SqlServer;
+using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using TestModels;
 
