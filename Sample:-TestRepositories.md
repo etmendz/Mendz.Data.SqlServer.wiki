@@ -5,7 +5,7 @@
 5. Add a class file named TestRepository.cs, and enter the following:
 
 ## Using Dapper and stored procedures
-Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/).
+Must add a reference to [Dapper](https://www.nuget.org/packages/Dapper/).  
 Must create the TestDB Test stored procedures. _Coming soon..._
 ```C#
 using Dapper;
