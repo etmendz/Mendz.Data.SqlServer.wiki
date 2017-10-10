@@ -17,8 +17,6 @@ using Mendz.Data.Repository;
 using Mendz.Data.SqlServer;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
 using System.Linq;
 using TestModels;
 
