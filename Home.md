@@ -3,7 +3,7 @@ Mendz.Data.SqlServer provides a generic Mendz.Data-aware context for ADO.Net-com
 ## Contents
 Name | Description
 ---- | -----------
-[SqlServerDbDataContext](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDbDataContext) | Represents an ID generator.
+[SqlServerDbDataContext](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDbDataContext) | Provides the database context for an SQL Server database.
 [SqlServerDataSettingOption](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDataSettingOption) | Provides the data setting options for SQL Server access.
 ## Announcements
 Date | Description
