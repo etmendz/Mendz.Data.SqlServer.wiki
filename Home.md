@@ -8,6 +8,7 @@ Name | Description
 ## Announcements
 Date | Description
 ---- | -----------
+10/12/2017 | Released v1.1.0.
 10/7/2017 | Released v1.0.0.
 ## Examples
 * [TestRepositories](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/Sample:-TestRepositories) shows a sample repository that derives from DbRepositoryBase and implements the Mendz.Data.Repository CRUDS interfaces.
