@@ -47,7 +47,7 @@ namespace TestRepositories
             parameters.Add("@description", model.Description, DbType.String, ParameterDirection.Input);
             parameters.Add("@createdBy", createdBy, DbType.String, ParameterDirection.Input);
             parameters.Add("@createdDate", createdDate, DbType.DateTime, ParameterDirection.Input);
-            model.TestID = DbDataContext.Execute<int>(query, parameters);
+            model.TestID = DbDataContext.Context.Execute<int>(query, parameters);
             model.CreatedBy = createdBy;
             model.CreatedDate = createdDate;
             return model;
@@ -58,7 +58,7 @@ namespace TestRepositories
             string query = "TestRead";
             DynamicParameters parameters = new DynamicParameters();
             parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
-            return DbDataContext.QuerySingleOrDefault<Test>(query, parameters);
+            return DbDataContext.Context.QuerySingleOrDefault<Test>(query, parameters);
         }
 
         public Test Update(Test model, dynamic expansion = null, List<ResultInfo> result = null)
@@ -73,7 +73,7 @@ namespace TestRepositories
             parameters.Add("@modifiedBy", modifiedBy, DbType.String, ParameterDirection.Input);
             parameters.Add("@modifiedDate", modifiedBy, DbType.DateTime, ParameterDirection.Input);
             parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
-            DbDataContext.Execute(query, parameters);
+            DbDataContext.Context.Execute(query, parameters);
             model.ModifiedBy = modifiedBy;
             model.ModifiedDate = modifiedDate;
             return model;
@@ -84,14 +84,14 @@ namespace TestRepositories
             string query = "TestDelete";
             DynamicParameters parameters = new DynamicParameters();
             parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
-            DbDataContext.Execute(query, parameters);
+            DbDataContext.Context.Execute(query, parameters);
             return model;
         }
 
         public IEnumerable<Test> Search<F, S>(F filter, S sort, 
             dynamic expansion = null, PagingInfo paging = null, List<ResultInfo> result = null)
         {
-            return DbDataContext.Query<Test>("TestSearch");
+            return DbDataContext.Context.Query<Test>("TestSearch");
         }
     }
 }
@@ -151,7 +151,7 @@ namespace TestRepositories
             parameters.Add("@description", model.Description, DbType.String, ParameterDirection.Input);
             parameters.Add("@createdBy", createdBy, DbType.String, ParameterDirection.Input);
             parameters.Add("@createdDate", createdDate, DbType.DateTime, ParameterDirection.Input);
-            model.TestID = DbDataContext.Execute<int>(query, parameters);
+            model.TestID = DbDataContext.Context.Execute<int>(query, parameters);
             model.CreatedBy = createdBy;
             model.CreatedDate = createdDate;
             return model;
@@ -162,7 +162,7 @@ namespace TestRepositories
             string query = "SELECT * FROM Test WHERE TestID = @testID";
             DynamicParameters parameters = new DynamicParameters();
             parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
-            return DbDataContext.QuerySingleOrDefault<Test>(query, parameters);
+            return DbDataContext.Context.QuerySingleOrDefault<Test>(query, parameters);
         }
 
         public Test Update(Test model, dynamic expansion = null, List<ResultInfo> result = null)
@@ -183,7 +183,7 @@ namespace TestRepositories
             parameters.Add("@modifiedBy", modifiedBy, DbType.String, ParameterDirection.Input);
             parameters.Add("@modifiedDate", modifiedBy, DbType.DateTime, ParameterDirection.Input);
             parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
-            DbDataContext.Execute(query, parameters);
+            DbDataContext.Context.Execute(query, parameters);
             model.ModifiedBy = modifiedBy;
             model.ModifiedDate = modifiedDate;
             return model;
@@ -194,14 +194,14 @@ namespace TestRepositories
             string query = "DELETE FROM Test WHERE TestID = @testID";
             DynamicParameters parameters = new DynamicParameters();
             parameters.Add("@testID", model.TestID, DbType.Int32, ParameterDirection.Input);
-            DbDataContext.Execute(query, parameters);
+            DbDataContext.Context.Execute(query, parameters);
             return model;
         }
 
         public IEnumerable<Test> Search<F, S>(F filter, S sort, 
             dynamic expansion = null, PagingInfo paging = null, List<ResultInfo> result = null)
         {
-            return DbDataContext.Query<Test>("SELECT * FROM Test");
+            return DbDataContext.Context.Query<Test>("SELECT * FROM Test");
         }
     }
 }
