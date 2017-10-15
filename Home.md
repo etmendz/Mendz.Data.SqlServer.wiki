@@ -1,15 +1,15 @@
 # Welcome to the Mendz.Data.SqlServer wiki!
 Mendz.Data.SqlServer provides a generic Mendz.Data-aware context for ADO.Net-compatible access to SQL Server databases.
-## Contents
-Name | Description
----- | -----------
-[SqlServerDbDataContext](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDbDataContext) | Provides the database context for an SQL Server database.
-[SqlServerDataSettingOption](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDataSettingOption) | Provides the data setting options for SQL Server access.
 ## Announcements
 Date | Description
 ---- | -----------
 10/12/2017 | Released v1.1.0.
 10/7/2017 | Released v1.0.0.
+## Contents
+Name | Description
+---- | -----------
+[SqlServerDbDataContext](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDbDataContext) | Provides the database context for an SQL Server database.
+[SqlServerDataSettingOption](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/SqlServerDataSettingOption) | Provides the data setting options for SQL Server access.
 ## Examples
 * [TestRepositories](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/Sample:-TestRepositories) shows a sample repository that derives from DbRepositoryBase and implements the Mendz.Data.Repository CRUDS interfaces.
 * [TestController](https://github.com/etmendz/Mendz.Data.SqlServer/wiki/Sample:-TestMVC-Controllers-TestController) shows how to use TestRepositories in a controller.
