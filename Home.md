@@ -3,7 +3,7 @@ Mendz.Data.SqlServer provides a generic Mendz.Data-aware context for ADO.Net-com
 ## Announcements
 Date | Description
 ---- | -----------
-1/27/2020 | Released v1.2.0.
+1/27/2020 | Released v1.2.0. Note breaking change: switched reference from System.Data.SqlClient to Microsoft.Data.SqlClient.
 10/11/2018 | Released v1.1.3.
 6/7/2018 | Released v1.1.2.
 11/7/2017 | Released v1.1.1.
